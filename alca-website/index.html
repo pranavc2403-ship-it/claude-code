@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alca Technologies</title>
+<meta name="description" content="Alca Technologies, Pune: aluminium gravity die castings and in-house machining for automotive OEMs and Tier-1 suppliers since 2006. ISO 9001:2015 certified.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0f10; --bg-2:#17171a; --bg-3:#1f1f23; --line:#2c2c31;
+  --text:#ececee; --muted:#a1a1aa; --accent:#f26b1d; --accent-2:#ff8a3d;
+  --radius:10px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{font-family:"Barlow Condensed",sans-serif;font-weight:700;line-height:1.1;letter-spacing:.01em}
+h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:14px}
+h3{font-size:1.45rem;margin-bottom:8px}
+.eyebrow{display:inline-block;font:600 .78rem/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:640px}
+section{padding:96px 0;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:6px;font-weight:600;font-size:.95rem;transition:.2s;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--accent);color:#111}
+.btn-primary:hover{background:var(--accent-2)}
+.btn-ghost{border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Top bar + nav */
+.topbar{background:var(--accent);color:#111;font-size:.82rem;font-weight:600}
+.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:50;background:rgba(15,15,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Barlow Condensed";font-weight:700;font-size:1.5rem;letter-spacing:.04em}
+.logo-mark{width:36px;height:36px;border-radius:6px;background:var(--accent);color:#111;display:grid;place-items:center;font-size:1.35rem}
+.logo small{display:block;font:500 .62rem/1 Inter;letter-spacing:.18em;color:var(--muted);margin-top:2px}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav a{font-size:.92rem;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--text)}
+nav .btn{padding:10px 18px;color:#111}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:6px;padding:8px 12px;font-size:1rem;cursor:pointer}
+
+/* Hero */
+.hero{padding:110px 0 90px;border-top:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 400px at 85% 20%,rgba(242,107,29,.18),transparent 70%),
+  repeating-linear-gradient(90deg,transparent 0 79px,rgba(255,255,255,.03) 79px 80px),
+  repeating-linear-gradient(0deg,transparent 0 79px,rgba(255,255,255,.03) 79px 80px);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);margin-bottom:22px}
+.hero h1 span{color:var(--accent)}
+.hero .lead{margin-bottom:34px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.hero-card h4{font-size:1.1rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+.hero-card ul{list-style:none;display:grid;gap:14px}
+.hero-card li{display:flex;gap:12px;align-items:flex-start;font-size:.95rem}
+.hero-card li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;background:var(--accent);border-radius:2px}
+
+/* Stats */
+.stats{padding:0;border-top:0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-2);overflow:hidden}
+.stat{padding:30px 26px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:"Barlow Condensed";font-size:2.6rem;line-height:1;color:var(--accent)}
+.stat span{color:var(--muted);font-size:.9rem}
+
+/* Generic grids/cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:.2s}
+.card:hover{border-color:#3d3d44}
+.card .num{font-family:"Barlow Condensed";color:var(--accent);font-size:1.05rem;letter-spacing:.1em;margin-bottom:14px}
+.card p{color:var(--muted);font-size:.95rem}
+.sec-head{margin-bottom:46px}
+
+/* About */
+.leaders{display:grid;gap:14px;margin-top:28px}
+.leader{display:flex;gap:16px;align-items:center;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.avatar{flex:none;width:52px;height:52px;border-radius:50%;background:var(--bg-3);border:1px solid var(--line);display:grid;place-items:center;font-family:"Barlow Condensed";font-size:1.2rem;color:var(--accent)}
+.leader b{display:block}
+.leader span{color:var(--muted);font-size:.9rem}
+.timeline{border-left:2px solid var(--line);padding-left:26px;display:grid;gap:26px}
+.timeline div{position:relative}
+.timeline div::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.timeline b{font-family:"Barlow Condensed";font-size:1.25rem}
+.timeline p{color:var(--muted);font-size:.95rem}
+
+/* Process */
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:step}
+.step{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:22px;position:relative}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:"Barlow Condensed";font-size:2rem;color:var(--accent);display:block;margin-bottom:8px}
+.step h4{font-size:1.15rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.88rem}
+
+/* Tables */
+.table{width:100%;border-collapse:collapse;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.table th,.table td{text-align:left;padding:15px 18px;border-bottom:1px solid var(--line);font-size:.95rem}
+.table th{font:600 .75rem/1 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);background:var(--bg-3)}
+.table tr:last-child td{border-bottom:0}
+.table td:first-child{font-weight:600}
+.table-wrap{overflow-x:auto}
+
+/* Quality */
+.badges{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0}
+.badge{border:1px solid var(--accent);color:var(--accent);padding:10px 16px;border-radius:6px;font-weight:600;font-size:.9rem}
+.badge.pending{border-color:var(--line);color:var(--muted)}
+.checklist{list-style:none;display:grid;gap:12px}
+.checklist li{display:flex;gap:12px;background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.checklist li::before{content:"✓";color:var(--accent);font-weight:700}
+
+/* Products */
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.product .ph{aspect-ratio:4/3;background:linear-gradient(135deg,#232327,#18181b);display:grid;place-items:center;border-bottom:1px solid var(--line)}
+.product .ph svg{width:46%;opacity:.85}
+.product div.t{padding:16px 18px;font-weight:600}
+.product div.t small{display:block;color:var(--muted);font-weight:400;font-size:.82rem}
+.industries{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.chip{background:var(--bg-3);border:1px solid var(--line);padding:9px 16px;border-radius:999px;font-size:.9rem}
+
+/* Customers */
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.logos div{background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:22px 12px;text-align:center;font-family:"Barlow Condensed";font-size:1.1rem;font-weight:600;color:#c9c9cf;display:grid;place-items:center;min-height:84px}
+
+/* RFQ */
+.rfq{background:var(--bg-2)}
+form{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:grid;gap:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-size:.85rem;color:var(--muted);font-weight:500}
+input,select,textarea{width:100%;background:var(--bg-2);border:1px solid var(--line);border-radius:6px;padding:12px 14px;color:var(--text);font:inherit;font-size:.95rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:110px;resize:vertical}
+.form-note{font-size:.8rem;color:var(--muted)}
+.contact-list{display:grid;gap:16px;margin:28px 0}
+.contact-item{display:flex;gap:14px}
+.contact-item .ic{flex:none;width:42px;height:42px;border-radius:8px;background:var(--bg-3);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent)}
+.contact-item small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em}
+.contact-item a:hover{color:var(--accent)}
+.map{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;height:240px}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:.2s}
+.wa:hover{transform:scale(1.07)}
+
+/* Responsive */
+@media (max-width:1000px){
+  .hero .wrap,.grid-2{grid-template-columns:1fr;gap:40px}
+  .process{grid-template-columns:repeat(2,1fr)}
+  .products{grid-template-columns:repeat(2,1fr)}
+  .logos{grid-template-columns:repeat(3,1fr)}
+  .grid-3{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  nav ul{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 20px 20px}
+  nav ul.open{display:flex}
+  nav li a{display:block;padding:12px 0}
+  nav .btn{justify-content:center;margin-top:8px}
+  .menu-btn{display:block}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .wrap{padding:0 16px}
+  section{padding:70px 0}
+  .hero{padding:70px 0 60px}
+  .row{grid-template-columns:1fr}
+  .process,.products{grid-template-columns:1fr}
+  .logos{grid-template-columns:repeat(2,1fr)}
+  .topbar .wrap span:last-child{display:none}
+  form{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><span>ISO 9001:2015 Certified · IATF 16949 in progress</span><span>+91 97635 75331 · marketing@alcatech.co.in</span></div></div>
+
+<header>
+  <div class="wrap">
+    <a href="#top" class="logo"><span class="logo-mark">A</span><span>ALCA TECHNOLOGIES<small>ALUMINIUM GRAVITY DIE CASTING</small></span></a>
+    <nav>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
+      <ul id="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#infrastructure">Infrastructure</a></li>
+        <li><a href="#quality">Quality</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#rfq" class="btn btn-primary">Request a Quote</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Pune, India · Since 2006</span>
+      <h1>Helping our partners <span>develop products</span> in aluminium.</h1>
+      <p class="lead">Alca Technologies makes aluminium gravity die castings for automotive OEMs and Tier-1 suppliers, with die design, machining and leak testing under one roof. You send a drawing; we deliver machined, tested parts ready for your line.</p>
+      <div class="hero-ctas">
+        <a href="#rfq" class="btn btn-primary">Send a drawing for a quote →</a>
+        <a href="#capabilities" class="btn btn-ghost">See our capabilities</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h4>At a glance</h4>
+      <ul>
+        <li>Gravity die casting in LM6, LM9, AC2B and ADC12</li>
+        <li>Parts from 500 g to 2.2 kg</li>
+        <li>In-house die design, sampling within 2–3 weeks</li>
+        <li>In-house VMC and BTA machining</li>
+        <li>100% inspection, leak testing, 5S shop floor</li>
+        <li>Batch sizes from 1,000 to 50,000 pieces</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat"><b>2006</b><span>Established</span></div>
+      <div class="stat"><b>12</b><span>Gravity die casting machines</span></div>
+      <div class="stat"><b>5 lakh</b><span>Pieces per month capacity</span></div>
+      <div class="stat"><b>2–3 wk</b><span>Die design to first samples</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap grid-2">
+    <div>
+      <span class="eyebrow">About us</span>
+      <h2>Two decades of aluminium castings for the automotive industry</h2>
+      <p class="lead">Alca Technologies started in 2006 making aluminium gravity die castings for the automotive industry. Since then we have added in-house machining and quality testing, so customers get finished components from one supplier. That is how we have earned the long-term trust of a strong customer base.</p>
+      <div class="leaders">
+        <div class="leader"><div class="avatar">NC</div><div><b>Nandkishor Choudhari</b><span>Managing Director</span></div></div>
+        <div class="leader"><div class="avatar">PC</div><div><b>Pranav Choudhari</b><span>Business Development &amp; Strategic Initiatives</span></div></div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div><b>2006: Founded in Bhosari MIDC, Pune</b><p>Started gravity die casting aluminium parts for automotive customers.</p></div>
+      <div><b>Machining added in-house</b><p>VMC and BTA machining so parts ship ready to assemble.</p></div>
+      <div><b>Quality systems</b><p>ISO 9001:2015 certified, with spectrometer, hardness and leak testing on site.</p></div>
+      <div><b>Next: IATF 16949</b><p>Certification is in progress to serve global automotive programs.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Capabilities</span>
+      <h2>From die design to a tested, machined part</h2>
+      <p class="lead">One partner from drawing to dispatch, so fewer hand-offs and faster development.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="num">01</div><h3>Gravity Die Casting</h3><p>12 gravity die casting machines and tilting machines. Melting and holding furnaces with 1,000 kg capacity. Parts from 500 g to 2.2 kg in LM6, LM9, AC2B and ADC12.</p></div>
+      <div class="card"><div class="num">02</div><h3>Die Design &amp; Tooling</h3><p>Dies are designed in-house and built by trusted toolmakers nearby. Ready for sampling within 2–3 weeks.</p></div>
+      <div class="card"><div class="num">03</div><h3>Precision Machining</h3><p>3 VMCs and a BTA deep-hole drilling machine in-house, so castings leave our plant ready to assemble.</p></div>
+      <div class="card"><div class="num">04</div><h3>Leak Testing</h3><p>Leak testing in-house for pressure-tight components such as cylinder and brake housings.</p></div>
+      <div class="card"><div class="num">05</div><h3>Heat Treatment</h3><p>Carried out with our trusted heat-treatment partners to meet your mechanical property requirements.</p></div>
+      <div class="card"><div class="num">06</div><h3>Volume Flexibility</h3><p>Batch sizes from 1,000 to 50,000 pieces, with capacity of up to 5,00,000 pieces per month.</p></div>
+    </div>
+
+    <div class="sec-head" style="margin:80px 0 30px">
+      <span class="eyebrow">Process</span>
+      <h2>How a part moves through our plant</h2>
+    </div>
+    <div class="process">
+      <div class="step"><h4>Melting</h4><p>Alloy melted and held under controlled conditions; chemistry checked on the spectrometer.</p></div>
+      <div class="step"><h4>Casting</h4><p>Die preparation and gravity pouring on stationary and tilting machines.</p></div>
+      <div class="step"><h4>Fettling</h4><p>Runner and riser removal, deburring and finishing of each casting.</p></div>
+      <div class="step"><h4>Machining</h4><p>VMC and BTA machining to drawing tolerances.</p></div>
+      <div class="step"><h4>Inspection</h4><p>100% inspection, leak testing and gauging before dispatch.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INFRASTRUCTURE -->
+<section id="infrastructure">
+  <div class="wrap grid-2">
+    <div>
+      <span class="eyebrow">Infrastructure</span>
+      <h2>Our plant in Bhosari MIDC, Pune</h2>
+      <p class="lead">A 10,000 sq ft plant set up for medium and high-volume aluminium components, run to 5S practice.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Equipment</th><th>Qty / Capacity</th></tr></thead>
+        <tbody>
+          <tr><td>Gravity die casting machines</td><td>12</td></tr>
+          <tr><td>Tilting casting machines</td><td>Yes</td></tr>
+          <tr><td>Melting furnaces</td><td>2</td></tr>
+          <tr><td>Holding furnaces</td><td>2</td></tr>
+          <tr><td>Furnace capacity</td><td>1,000 kg</td></tr>
+          <tr><td>VMC (vertical machining centre)</td><td>3</td></tr>
+          <tr><td>BTA deep-hole drilling machine</td><td>1</td></tr>
+          <tr><td>Plant area</td><td>10,000 sq ft</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- QUALITY -->
+<section id="quality">
+  <div class="wrap grid-2">
+    <div>
+      <span class="eyebrow">Quality</span>
+      <h2>Every casting is checked</h2>
+      <p class="lead">We inspect 100% of castings and check quality at every step of the process, using dedicated quality tools and equipment.</p>
+      <div class="badges">
+        <span class="badge">ISO 9001:2015 Certified</span>
+        <span class="badge pending">IATF 16949, in progress</span>
+      </div>
+    </div>
+    <ul class="checklist">
+      <li><div><b>Spectrometer</b><br><span style="color:var(--muted);font-size:.92rem">Chemical composition of each melt</span></div></li>
+      <li><div><b>Hardness tester</b><br><span style="color:var(--muted);font-size:.92rem">Mechanical property verification</span></div></li>
+      <li><div><b>Leak testing</b><br><span style="color:var(--muted);font-size:.92rem">Pressure-tightness of housings</span></div></li>
+      <li><div><b>Gauges</b><br><span style="color:var(--muted);font-size:.92rem">Dimensional checks on machined features</span></div></li>
+      <li><div><b>5S shop floor</b><br><span style="color:var(--muted);font-size:.92rem">A clean, organised, disciplined workplace</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Products</span>
+      <h2>Components we cast</h2>
+      <p class="lead">Structural and pressure-tight aluminium components for two-wheelers, four-wheelers and industrial applications.</p>
+    </div>
+    <div class="products" id="product-grid"></div>
+    <div class="industries">
+      <span class="chip">Automotive</span><span class="chip">Defence</span><span class="chip">LED Lighting</span>
+    </div>
+
+    <div class="sec-head" style="margin:80px 0 30px">
+      <span class="eyebrow">Alloys</span>
+      <h2>Alloys we cast</h2>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Alloy</th><th>Known for</th><th>Typical use</th></tr></thead>
+        <tbody>
+          <tr><td>LM6</td><td>High fluidity, corrosion resistance, pressure tightness</td><td>Thin sections, housings, lighting</td></tr>
+          <tr><td>LM9</td><td>Good strength, heat-treatable</td><td>Structural automotive parts</td></tr>
+          <tr><td>AC2B</td><td>Good machinability and strength</td><td>Front fork and suspension parts</td></tr>
+          <tr><td>ADC12</td><td>Excellent castability</td><td>Covers and complex housings</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMERS -->
+<section id="customers">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Customers</span>
+      <h2>Trusted by leading automotive suppliers</h2>
+    </div>
+    <div class="logos">
+      <div>Endurance Technologies</div><div>Gabriel</div><div>SOM Auto</div>
+      <div>RAV Industries</div><div>Marathwada Autocomponent</div><div>Mechwell</div>
+    </div>
+  </div>
+</section>
+
+<!-- RFQ / CONTACT -->
+<section id="rfq" class="rfq">
+  <div class="wrap grid-2">
+    <div>
+      <span class="eyebrow">Request a quote</span>
+      <h2>Send us your part details</h2>
+      <p class="lead">Tell us about the part. Our team reviews feasibility and gets back to you with a quote.</p>
+      <div class="contact-list">
+        <div class="contact-item"><div class="ic">⌖</div><div><small>Plant &amp; office</small>Plot No. W-16, S Block, MIDC Bhosari,<br>Pune, Maharashtra 411026, India</div></div>
+        <div class="contact-item"><div class="ic">☏</div><div><small>Phone / WhatsApp</small><a href="tel:+919763575331">+91 97635 75331</a></div></div>
+        <div class="contact-item"><div class="ic">✉</div><div><small>Email</small><a href="mailto:marketing@alcatech.co.in">marketing@alcatech.co.in</a><br><a href="mailto:pranavc@alcatech.co.in">pranavc@alcatech.co.in</a></div></div>
+      </div>
+      <div class="map"><iframe title="Alca Technologies on Google Maps" loading="lazy" src="https://www.google.com/maps?q=18.6271089,73.8423254&z=16&output=embed"></iframe></div>
+      <p style="margin-top:10px"><a class="form-note" href="https://www.google.com/maps/search/?api=1&query=Alca+Technologies+Bhosari" target="_blank" rel="noopener">Open in Google Maps ↗</a></p>
+    </div>
+
+    <form id="rfq-form" novalidate>
+      <div class="row">
+        <label>Full name *<input name="name" required></label>
+        <label>Company *<input name="company" required></label>
+      </div>
+      <div class="row">
+        <label>Work email *<input name="email" type="email" required></label>
+        <label>Phone *<input name="phone" type="tel" required></label>
+      </div>
+      <div class="row">
+        <label>Part / component name<input name="part" placeholder="e.g. Brake housing"></label>
+        <label>Alloy
+          <select name="alloy"><option>LM6</option><option>LM9</option><option>AC2B</option><option>ADC12</option><option>Other / not sure</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label>Part weight (g)<input name="weight" inputmode="numeric" placeholder="500 – 2200"></label>
+        <label>Monthly volume
+          <select name="volume"><option>1,000 – 5,000 pcs</option><option>5,000 – 15,000 pcs</option><option>15,000 – 50,000 pcs</option><option>50,000+ pcs</option><option>Prototype / samples</option></select>
+        </label>
+      </div>
+      <label>Requirements (machining, leak test, heat treatment, timeline)<textarea name="notes"></textarea></label>
+      <button class="btn btn-primary" type="submit">Send enquiry →</button>
+      <p class="form-note" id="form-msg">This opens your email app with the details filled in. Please attach your drawing (PDF / STEP) to the email.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Alca Technologies. ISO 9001:2015 certified. Bhosari MIDC, Pune, India.</span>
+    <span><a href="#about">About</a> · <a href="#capabilities">Capabilities</a> · <a href="#quality">Quality</a> · <a href="#rfq">Contact</a></span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/919763575331?text=Hello%20Alca%20Technologies%2C%20I%20would%20like%20a%20quote%20for%20a%20casting." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+function toggleMenu(b){const m=document.getElementById('menu');const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)}
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('menu').classList.remove('open')));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+// Product cards (placeholder art until real photos arrive)
+const icon='<svg viewBox="0 0 64 64" fill="none" stroke="#f26b1d" stroke-width="2.5"><rect x="10" y="18" width="44" height="30" rx="5"/><circle cx="32" cy="33" r="8"/><circle cx="32" cy="33" r="3"/><path d="M18 18v-6h28v6M14 48v4M50 48v4"/></svg>';
+const products=[["Brake Housing","Automotive braking"],["Suspension Parts","Two- & four-wheeler"],["Chassis Components","Structural"],["Cylinder Housing","Pressure-tight"],["Gearbox Housing","Transmission"],["Crankcases","Engine"],["Front Fork","Two-wheeler suspension"],["LED Lighting Housings","Industrial"]];
+document.getElementById('product-grid').innerHTML=products.map(([n,s])=>`<div class="product"><div class="ph">${icon}</div><div class="t">${n}<small>${s}</small></div></div>`).join('');
+
+// RFQ: compose an email (no server needed)
+document.getElementById('rfq-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target, d=Object.fromEntries(new FormData(f));
+  if(!d.name||!d.company||!d.email||!d.phone){document.getElementById('form-msg').textContent='Please fill in name, company, email and phone.';return}
+  const body=`Name: ${d.name}\nCompany: ${d.company}\nEmail: ${d.email}\nPhone: ${d.phone}\nPart: ${d.part}\nAlloy: ${d.alloy}\nWeight (g): ${d.weight}\nMonthly volume: ${d.volume}\n\nRequirements:\n${d.notes}\n\n(Please attach drawing)`;
+  location.href=`mailto:pranavc@alcatech.co.in?cc=marketing@alcatech.co.in&subject=${encodeURIComponent('RFQ: '+(d.part||'Casting')+' - '+d.company)}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
